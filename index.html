@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cinema Control TMS</title><style>*{box-sizing:border-box}body{margin:0;background:#101722;color:#e0e9f4;font:14px system-ui}header{padding:22px;background:#1b2838;display:flex;justify-content:space-between}button:disabled{opacity:.5;cursor:not-allowed}#ytPreview iframe{border:0}main{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}section{background:#1a2533;border:1px solid #344357;border-radius:8px;padding:16px}h2{font-size:14px;letter-spacing:1px;color:#aabed2}button,input,select{background:#28394c;color:white;border:1px solid #4a6078;border-radius:5px;padding:9px;margin:3px}button{cursor:pointer}button:hover{background:#405b76}.go{background:#176849}.stop{background:#823b42}[hidden]{display:none!important}#ytPreview iframe{position:absolute;inset:0;width:100%;height:100%}video{width:100%;background:black;aspect-ratio:16/9}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #344357}tr.active{background:#24577b}progress{width:100%}small{color:#9cb0c4}#log{white-space:pre-wrap;max-height:150px;overflow:auto} @media(max-width:750px){main{grid-template-columns:1fr}}#projector[aria-pressed="true"]{background:#176849;border-color:#56a98b}#projector[aria-pressed="false"]{background:#823b42;border-color:#a66569}</style><header><b>CINEMA CONTROL / TMS 2.5 <small> · SIMULATION</small></b><span id="clock"></span></header><main><section><h2>LIVE · SAAL <select id="room"><option>1</option><option>2</option><option>3</option></select></h2><video id="preview" muted playsinline></video><div id="externalPreview" hidden style="aspect-ratio:16/9;background:#080b10;display:grid;place-items:center;text-align:center;padding:20px"><div><strong id="externalProvider"></strong><p>OFFIZIELLER FILMPLAYER</p><small>Der Film läuft im Leinwandfenster.<br>LIVE-Vorschau über die bestehende Fensterfreigabe.</small></div></div><div id="ytPreview" hidden style="aspect-ratio:16/9;background:black;position:relative"></div><div id="monitorTools" hidden><label for="manualMinutes">Filmspielzeit (Minuten)</label><input id="manualMinutes" type="number" step="1" min="0" placeholder="Min." style="width:76px" aria-label="Minuten"><input id="manualSeconds" type="number" step="1" min="0" max="59" placeholder="Sek." style="width:76px" aria-label="Sekunden"><button id="monitor">LIVE-Vorschau verbinden</button><button id="webTimer">Film läuft – Endtimer starten</button><button id="webEnd">Film beendet – Schwarz</button><button id="focusWeb">Filmfenster anzeigen</button><small id="monitorStatus">Film im offiziellen Player starten. Endtimer beim tatsächlichen Filmstart aktivieren.</small></div><p id="status">BEREIT</p><progress id="progress" value="0" max="1"></progress><p id="time"></p><button class="go" id="start">▶ Start / Fortsetzen</button><button id="pause">Ⅱ Pause</button><button class="stop" id="stop">■ Stopp</button><button id="next">Weiter »</button><hr><button id="screen">Leinwandfenster öffnen</button><button id="picture">Leinwand öffnen</button><button id="sound">Ton freigeben</button><p><small id="connection">Leinwand nicht verbunden</small></p></section><section><h2>SHOW PLAYLIST</h2><select id="type"><option>Werbung</option><option>Trailer</option><option>Kinologo</option><option>Hauptfilm</option></select><input id="files" type="file" accept="video/*" multiple><div id="linkpanel" hidden style="margin:8px 0;padding:10px;border:1px solid #344357;border-radius:6px"><label for="playlisturl">Oder Video-Link einfügen und Enter drücken</label><br><input id="playlisturl" type="url" placeholder="https://…" style="width:95%"><button id="addurl" class="go">+ Link zur Playlist</button><p><small>YouTube und direkte Videos verwenden den integrierten Player. ZDF und andere Filmseiten werden im Leinwandfenster als Originalseite geöffnet.</small></p><p id="urlstatus" role="status"></p></div><p><small>Videos werden lokal geladen. Reihenfolge mit Pfeilen ändern.</small></p><table><thead><tr><th>Typ / Titel</th><th>Dauer</th><th>Aktion</th></tr></thead><tbody id="list"></tbody></table><p id="total"></p></section><section><h2>SAAL-AUTOMATION (SIMULIERT)</h2><p id="automation"></p><button id="curtain">Vorhang öffnen</button><button id="projector">Projektor umschalten</button><h2>SPIELPLAN</h2><input id="schedule" type="datetime-local"><button id="plan">Start planen</button><p id="planned"></p></section><section><h2>SYSTEMPROTOKOLL</h2><div id="log"></div><h2>HINWEISE</h2><p>AirPlay als erweiterten Bildschirm verbinden. Leinwandfenster auf den Fernseher ziehen und dort Vollbild aktivieren. Vorführfenster offen lassen. Der Vorhang öffnet und schließt sich in jeweils 8 Sekunden von der Mitte aus.</p><p>YouTube: Die Leinwand bestimmt die Spielzeit; LIVE folgt stumm. Falls Autoplay gesperrt ist, einmal Play im Leinwandfenster drücken. ZDF und andere Anbieter: Originalseite auf der Leinwand, LIVE bei unterstützter Fensterfreigabe. Endtimer beim tatsächlichen Filmstart starten. Projektor aus beendet eine externe Wiedergabe und kehrt zur schwarzen Leinwand zurück, soweit der Browser das Fenster weiter steuern lässt. Kontobeschränkungen bleiben bestehen. Nur ein Saal gleichzeitig.</p></section></main><script>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cinema Control TMS</title><style>*{box-sizing:border-box}body{margin:0;background:#101722;color:#e0e9f4;font:14px system-ui}header{padding:22px;background:#1b2838;display:flex;justify-content:space-between}button:disabled{opacity:.5;cursor:not-allowed}#ytPreview iframe{border:0}main{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}section{background:#1a2533;border:1px solid #344357;border-radius:8px;padding:16px}h2{font-size:14px;letter-spacing:1px;color:#aabed2}button,input,select{background:#28394c;color:white;border:1px solid #4a6078;border-radius:5px;padding:9px;margin:3px}button{cursor:pointer}button:hover{background:#405b76}.go{background:#176849}.stop{background:#823b42}[hidden]{display:none!important}#ytPreview iframe{position:absolute;inset:0;width:100%;height:100%}video{width:100%;background:black;aspect-ratio:16/9}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #344357}tr.active{background:#24577b}progress{width:100%}small{color:#9cb0c4}#log{white-space:pre-wrap;max-height:150px;overflow:auto} @media(max-width:750px){main{grid-template-columns:1fr}}#projector[aria-pressed="true"]{background:#176849;border-color:#56a98b}#projector[aria-pressed="false"]{background:#823b42;border-color:#a66569}</style><header><b>CINEMA CONTROL / TMS 2.6 <small> · SIMULATION</small></b><span id="clock"></span></header><main><section><h2>LIVE · SAAL <select id="room"><option>1</option><option>2</option><option>3</option></select></h2><video id="preview" muted playsinline></video><div id="externalPreview" hidden style="aspect-ratio:16/9;background:#080b10;display:grid;place-items:center;text-align:center;padding:20px"><div><strong id="externalProvider"></strong><p>OFFIZIELLER FILMPLAYER</p><small>Film im separaten Film-Tab öffnen.<br>Über „LIVE-Vorschau verbinden“ diesen Tab auf die Kinoleinwand übertragen.</small></div></div><div id="ytPreview" hidden style="aspect-ratio:16/9;background:black;position:relative"></div><div id="monitorTools" hidden><label for="manualMinutes">Filmspielzeit (Minuten)</label><input id="manualMinutes" type="number" step="1" min="0" placeholder="Min." style="width:76px" aria-label="Minuten"><input id="manualSeconds" type="number" step="1" min="0" max="59" placeholder="Sek." style="width:76px" aria-label="Sekunden"><button id="monitor">LIVE-Vorschau verbinden</button><button id="webTimer">Film läuft – Endtimer starten</button><button id="webEnd">Film beendet – Schwarz</button><button id="focusWeb">Filmfenster anzeigen</button><small id="monitorStatus">Nur den Film-Tab freigeben, nicht Regie oder Kinoleinwand. Endtimer erst beim tatsächlichen Filmstart aktivieren.</small></div><p id="status">BEREIT</p><progress id="progress" value="0" max="1"></progress><p id="time"></p><button class="go" id="start">▶ Start / Fortsetzen</button><button id="pause">Ⅱ Pause</button><button class="stop" id="stop">■ Stopp</button><button id="next">Weiter »</button><hr><button id="screen">Leinwandfenster öffnen</button><button id="picture">Leinwand öffnen</button><button id="sound">Ton freigeben</button><p><small id="connection">Leinwand nicht verbunden</small></p></section><section><h2>SHOW PLAYLIST</h2><select id="type"><option>Werbung</option><option>Trailer</option><option>Kinologo</option><option>Hauptfilm</option></select><input id="files" type="file" accept="video/*" multiple><div id="linkpanel" hidden style="margin:8px 0;padding:10px;border:1px solid #344357;border-radius:6px"><label for="playlisturl">Oder Video-Link einfügen und Enter drücken</label><br><input id="playlisturl" type="url" placeholder="https://…" style="width:95%"><button id="addurl" class="go">+ Link zur Playlist</button><p><small>YouTube und direkte Videos verwenden den integrierten Player. ZDF und andere Filmseiten werden im eigenen Film-Tab geöffnet. Die Leinwand bleibt ein separates Fenster. Freigabe über LIVE-Vorschau verbinden.</small></p><p id="urlstatus" role="status"></p></div><p><small>Videos werden lokal geladen. Reihenfolge mit Pfeilen ändern.</small></p><table><thead><tr><th>Typ / Titel</th><th>Dauer</th><th>Aktion</th></tr></thead><tbody id="list"></tbody></table><p id="total"></p></section><section><h2>SAAL-AUTOMATION (SIMULIERT)</h2><p id="automation"></p><button id="curtain">Vorhang öffnen</button><button id="projector">Projektor umschalten</button><h2>SPIELPLAN</h2><input id="schedule" type="datetime-local"><button id="plan">Start planen</button><p id="planned"></p></section><section><h2>SYSTEMPROTOKOLL</h2><div id="log"></div><h2>HINWEISE</h2><p>AirPlay als erweiterten Bildschirm verbinden. Leinwandfenster auf den Fernseher ziehen und dort Vollbild aktivieren. Vorführfenster offen lassen. Der Vorhang öffnet und schließt sich in jeweils 8 Sekunden von der Mitte aus.</p><p>YouTube: Die Leinwand bestimmt die Spielzeit; LIVE folgt stumm. ZDF und andere Filmseiten: Film-Tab im Browser öffnen und über „LIVE-Vorschau verbinden“ ausschließlich diesen Tab freigeben. Die Kinoleinwand auf dem Fernseher lassen; nicht den Film-Tab dorthin ziehen. Die Freigabe bleibt lokal und wird nicht gespeichert. „Film beendet – Schwarz“ stoppt die Freigabe und schaltet die Kinoleinwand sofort schwarz. Bei einer vom Anbieter getrennten Verbindung muss der Film-Tab ggf. selbst geschlossen werden. Geschützte Inhalte und Kontobeschränkungen bleiben unverändert.</p></section></main><script>
 'use strict';
 const $=id=>document.getElementById(id);
 const audience=location.hash==='#cinema-screen'||location.hash==='#screen-return';
@@ -9,7 +9,7 @@ if(audience){
  const full=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
  $('full').onclick=full;document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f')full()});
 }else{
- const v=$('preview'),rooms=[[],[],[]];let room=0,index=-1,state='BEREIT',out=null,active=null,plan=null,curtain=false,projector=false,endBlack=false,sound=false,returning=false,externalNavigated=false,restoreFailed=false,deadline=0,stream=null,capturePending=false,serial=0,screenSerial=0;
+ const v=$('preview'),rooms=[[],[],[]];let room=0,index=-1,state='BEREIT',out=null,active=null,plan=null,curtain=false,projector=false,endBlack=false,sound=false,returning=false,sourceOpened=false,sourceWindow=null,restoreFailed=false,deadline=0,stream=null,capturePending=false,serial=0,screenSerial=0;
  let ytMain=null,ytPreview=null,mainReady=false,previewReady=false,mainPlaying=false,previewStarted=false,previewEverStarted=false,previewFailed=false,ytTime=0,ytDuration=0,ytSound=null,ytBlocked=false,ytLastTime=null,ytLastSample=0,ytLastCorrection=0,ytSeekCount=0;
  let lastOutputSeek=0;const apiCache=new WeakMap();
  const list=()=>rooms[room];
@@ -18,32 +18,36 @@ if(audience){
  function screenDoc(){try{return out&&!out.closed&&out.document.getElementById('movie')?out.document:null}catch{return null}}
  function screenURL(){const u=new URL(location.href);u.hash='cinema-screen';return u.href}
  function waitScreen(win,done,fail){let n=0;const timer=setInterval(()=>{try{if(win!==out){clearInterval(timer);return}if(screenDoc()){clearInterval(timer);done();return}}catch{}if(++n>=80){clearInterval(timer);fail()}},125)}
- function screenFail(){returning=false;restoreFailed=true;log('Leinwand oder Schwarzbild nicht bestätigt. Bitte das externe Filmfenster schließen und erneut „Leinwandfenster öffnen“ drücken.');render()}
+ function screenFail(){returning=false;restoreFailed=true;log('Kinoleinwand nicht erreichbar. Bitte „Leinwandfenster öffnen“ erneut drücken.');render()}
  function openScreen(){
-  if(screenDoc()){if(restoreFailed){restoreFailed=false;returning=false;syncScreen();render()}out.focus();if(state==='WARTET AUF LEINWAND'&&active)startItem(index);return}
-  if(externalNavigated&&!restoreFailed){try{out.focus()}catch{}return}
+  if(screenDoc()){if(restoreFailed){restoreFailed=false;returning=false;syncScreen();render()}out.focus();if(state==='WARTET AUF LEINWAND'&&active){if(active.kind==='external'){state='FILM-TAB ÖFFNEN';render()}else startItem(index)}return}
   if(returning)return;
   const newWindow=window.open(screenURL(),'cinemaScreen','popup=yes,width=1100,height=650');if(!newWindow){log('Pop-up nicht geöffnet. Bitte Pop-up für diese Seite erlauben.');return}
   out=newWindow;restoreFailed=false;
-  const ticket=++screenSerial;returning=true;render();waitScreen(out,()=>{if(ticket!==screenSerial)return;returning=false;restoreFailed=false;syncScreen();log('Leinwand verbunden. Auf den Fernseher ziehen.');if(state==='WARTET AUF LEINWAND'&&active){startItem(index)}render()},screenFail)
+  const ticket=++screenSerial;returning=true;render();waitScreen(out,()=>{if(ticket!==screenSerial)return;returning=false;restoreFailed=false;syncScreen();log('Leinwand verbunden. Auf den Fernseher ziehen.');if(state==='WARTET AUF LEINWAND'&&active){if(active.kind==='external'){state='FILM-TAB ÖFFNEN';$('monitorStatus').textContent='Jetzt „Filmfenster anzeigen“ oder „Start / Fortsetzen“ drücken.';}else startItem(index)}render()},screenFail)
  }
  function syncScreen(){
   const d=screenDoc();if(!d)return;
   d.body.classList.toggle('opened',curtain);
-  const shutter=d.getElementById('blackout');shutter.hidden=projector&&!endBlack;shutter.style.zIndex=endBlack?'7':'4';
+  const shutter=d.getElementById('blackout'),waitingSource=active?.kind==='external'&&!stream;shutter.hidden=projector&&!endBlack&&!waitingSource;shutter.style.zIndex=endBlack||waitingSource||(active?.kind==='external'&&!projector)?'7':'4';
   const w=d.getElementById('movie'),stage=d.getElementById('webStage');
   stage.hidden=active?.kind!=='youtube';
-  w.hidden=!!active&&active.kind!=='video';
+  w.hidden=!!active&&active.kind!=='video'&&!(active.kind==='external'&&stream);
   w.muted=!sound;
-  const full=d.getElementById('full');full.classList.toggle('needsPlay',active?.kind==='youtube'&&ytBlocked&&projector&&curtain);
-  full.onclick=()=>{d.documentElement?.requestFullscreen?.().catch(()=>{});if(active?.kind==='youtube'&&mainReady&&!mainPlaying)requestYTPlay();else if(active?.kind==='video')w.play().catch(()=>{});};
-  if(active?.kind==='video'){
+  const full=d.getElementById('full');full.classList.toggle('needsPlay',((active?.kind==='youtube'&&ytBlocked)||(active?.kind==='external'&&stream&&w.paused))&&projector&&curtain);
+  full.onclick=()=>{d.documentElement?.requestFullscreen?.().catch(()=>{});if(active?.kind==='youtube'&&mainReady&&!mainPlaying)requestYTPlay();else if(active?.kind==='video'||(active?.kind==='external'&&stream))w.play().catch(()=>{});};
+  if(active?.kind==='external'&&stream){
+   // The audience window never navigates away from this app. A permitted capture
+   // is attached as a live MediaStream, not as a copied or downloaded video.
+   if(w.srcObject!==stream){w.pause();w.removeAttribute('src');w.srcObject=stream;const cap=stream;w.play().catch(()=>{if(stream!==cap)return;w.muted=true;w.play().catch(()=>{if(stream===cap)log('Leinwand: Vollbild / Wiedergabe erlauben anklicken.')})})}
+  }else if(active?.kind==='video'){
+   if(w.srcObject)w.srcObject=null;
    if(w.getAttribute('src')!==v.getAttribute('src')){w.src=v.src;lastOutputSeek=0}
    const now=Date.now();
    if(w.readyState&&v.readyState&&Math.abs(w.currentTime-v.currentTime)>1.5&&now-lastOutputSeek>1500){try{w.currentTime=v.currentTime;lastOutputSeek=now}catch{}}
    if(state==='LÄUFT'&&w.paused&&!w.dataset.playing){w.dataset.playing='1';w.play().catch(()=>{if(!w.muted){w.muted=true;sound=false;log('Tonfreigabe in der Leinwand erforderlich.')} }).finally(()=>{delete w.dataset.playing})}
    if(state!=='LÄUFT')w.pause()
-  }else if(w.hasAttribute('src')){w.pause();w.removeAttribute('src');w.load()}
+  }else if(w.hasAttribute('src')||w.srcObject){w.pause();w.srcObject=null;w.removeAttribute('src');w.load()}
   if(active?.kind==='youtube')syncYT();
  }
  function render(){
@@ -53,12 +57,11 @@ if(audience){
   $('externalProvider').textContent=active?.provider||'';
   v.hidden=kind==='youtube'||(manual&&!capturing);
   $('monitorTools').hidden=!manual;
-  $('monitor').disabled=!externalNavigated||!!stream||capturePending;
-  $('pause').disabled=manual;$('sound').disabled=manual;
-  $('picture').disabled=kind==='external'&&externalNavigated;
-  $('curtain').disabled=kind==='external'&&externalNavigated;
+  $('monitor').disabled=!sourceOpened||!screenDoc()||!!stream||capturePending;
+  $('pause').disabled=manual;$('sound').disabled=manual&&(!stream||!stream.getAudioTracks?.().length);
+  $('picture').disabled=false;$('curtain').disabled=false;
   $('projector').disabled=returning;$('start').disabled=returning||restoreFailed;$('room').disabled=returning;$('next').disabled=returning;$('stop').disabled=returning;$('projector').setAttribute('aria-pressed',String(projector));
-  $('webTimer').disabled=state!=='STREAMING';
+  $('webTimer').disabled=state!=='STREAMING'||!stream;$('webEnd').disabled=false;
   $('status').textContent=state+(active?' · '+active.name:'');
   let elapsed=kind==='youtube'?ytTime:kind==='video'?v.currentTime:deadline&&active?.duration?Math.max(0,active.duration-(deadline-Date.now())/1000):0;
   let duration=kind==='youtube'?ytDuration:kind==='video'?v.duration:active?.duration||0;
@@ -66,8 +69,8 @@ if(audience){
   $('progress').value=Number.isFinite(duration)&&duration>0?Math.max(0,Math.min(1,elapsed/duration)):0;
   $('picture').textContent=curtain?'Leinwand schließen':'Leinwand öffnen';$('curtain').textContent=curtain?'Vorhang schließen':'Vorhang öffnen';
   $('projector').textContent='Projektor umschalten';$('sound').textContent=sound?'Ton sperren':'Ton freigeben';
-  $('automation').textContent='Vorhang '+(curtain?'offen':'geschlossen')+' · Projektor '+(projector?'an':'aus')+(externalNavigated?' · externe Wiedergabe':'');
-  $('connection').textContent=returning?'Leinwand wird vorbereitet…':restoreFailed?'Schwarzbild nicht bestätigt – Filmfenster schließen und Leinwand erneut öffnen':externalNavigated?(out&&!out.closed?'Externer Filmplayer · Steuerung dort':'Filmfenster nicht mehr steuerbar · bei Filmende selbst schließen'):screenDoc()?'Leinwand verbunden':'Leinwand nicht verbunden';
+  $('automation').textContent='Vorhang '+(curtain?'offen':'geschlossen')+' · Projektor '+(projector?'an':'aus')+(manual?(stream?' · Film-Tab verbunden':' · wartet auf Freigabe'):'');
+  $('connection').textContent=returning?'Leinwand wird vorbereitet…':restoreFailed?'Leinwand nicht erreichbar – Leinwandfenster öffnen':screenDoc()?(manual&&stream?'Leinwand verbunden · lokale Live-Übertragung':'Leinwand verbunden'+(manual?' · Film-Tab getrennt':'')):'Leinwand nicht verbunden';
   $('planned').textContent=plan?new Date(plan.time).toLocaleString('de-DE')+' · Saal '+(plan.room+1):'Keine geplante Vorstellung';
   syncScreen();
  }
@@ -97,29 +100,45 @@ if(audience){
   }catch(e){status.textContent=e.message}finally{$('addurl').disabled=false}
  };
  $('files').onchange=async e=>{if(state!=='BEREIT')return;const target=list(),type=$('type').value;for(const f of e.target.files){const url=URL.createObjectURL(f);const duration=await probe(url);if(Number.isFinite(duration)&&duration>0){target.push({name:f.name,type,url,duration,kind:'video'});log('Import: '+f.name)}else{URL.revokeObjectURL(url);log('Nicht lesbar: '+f.name)}}table();e.target.value=''};
- function stopCapture(){const old=stream;stream=null;capturePending=false;if(old)old.getTracks().forEach(t=>t.stop());if(v.srcObject)v.srcObject=null}
- $('monitor').onclick=async()=>{if(active?.kind!=='external'||!externalNavigated||stream||capturePending)return;const ticket=serial;capturePending=true;render();try{
-  if(!navigator.mediaDevices?.getDisplayMedia)throw Error('Browser unterstützt Fensterfreigabe hier nicht.');
-  const cap=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
-  if(ticket!==serial||active?.kind!=='external'){cap.getTracks().forEach(t=>t.stop());return}
-  stream=cap;v.srcObject=cap;v.muted=true;await v.play();if(ticket!==serial||stream!==cap)return;$('monitorStatus').textContent='LIVE-Vorschau verbunden · stumm.';cap.getVideoTracks()[0].addEventListener('ended',()=>{if(stream!==cap)return;stopCapture();$('monitorStatus').textContent='Fensterfreigabe beendet. Erneut verbinden.';render()});render()
- }catch(e){if(ticket===serial){stopCapture();$('monitorStatus').textContent='LIVE-Vorschau nicht verfügbar: '+e.message;render()}}finally{if(ticket===serial){capturePending=false;render()}}};
- function destroyYT(){for(const p of [ytMain,ytPreview])try{p?.destroy()}catch{}ytMain=ytPreview=null;mainReady=previewReady=mainPlaying=previewStarted=previewEverStarted=previewFailed=false;ytBlocked=false;ytTime=ytDuration=0;ytSound=null;ytLastTime=null;ytLastSample=ytLastCorrection=ytSeekCount=0;$('ytPreview').replaceChildren()}
- function clearMedia(){++serial;deadline=0;stopCapture();destroyYT();v.pause();v.removeAttribute('src');v.load();const d=screenDoc();if(d){d.getElementById('webStage').replaceChildren();const w=d.getElementById('movie');w.pause();w.removeAttribute('src');w.load()}active=null}
- function stop(){if(returning)return;if(active?.kind==='external'&&externalNavigated){finishExternal(-1);return}clearMedia();index=-1;state='BEREIT';projector=false;endBlack=true;externalNavigated=false;table();render()}
- function finishExternal(next){
-  clearMedia();projector=false;endBlack=true;index=-1;state='BEREIT';externalNavigated=false;
-  if(!out||out.closed){out=null;screenFail();table();return}
-  try{const u=new URL(screenURL());u.hash='screen-return';try{out.location.replace(u.href)}catch{out.location.href=u.href}returning=true;waitScreen(out,()=>{returning=false;restoreFailed=false;syncScreen();log('Leinwand wieder schwarz.');if(next>=0&&list()[next])startItem(next);render()},screenFail)}catch{screenFail()}table();render()
+ function stopCapture(){const old=stream;stream=null;capturePending=false;if(old)old.getTracks().forEach(t=>t.stop());if(v.srcObject)v.srcObject=null;const d=screenDoc();if(d){const w=d.getElementById('movie');if(w.srcObject){w.pause();w.srcObject=null;w.muted=true;w.load()}}}
+ function closeSource(){const win=sourceWindow,opened=sourceOpened;sourceWindow=null;sourceOpened=false;if(!opened)return;let closed=false;try{if(win&&!win.closed){win.close();closed=win.closed}}catch{}if(!closed)log('Film-Tab ggf. selbst schließen oder pausieren. Die Projektion wurde unabhängig davon beendet.')}
+ function openExternal(){
+  if(!screenDoc()){state='WARTET AUF LEINWAND';log('Bitte zuerst Leinwandfenster öffnen.');render();return}
+  if(sourceOpened){try{if(sourceWindow&&!sourceWindow.closed)sourceWindow.focus();else log('Film-Tab im Browser auswählen.')}catch{}return}
+  // Open the official provider in its own tab. Do not assign any external URL to out.
+  try{const source=window.open('about:blank','_blank');if(!source){state='FILM-TAB ÖFFNEN';$('monitorStatus').textContent='Pop-up nicht geöffnet. „Filmfenster anzeigen“ erneut drücken.';render();return}sourceWindow=source;source.opener=null;source.location.replace(active.url);sourceOpened=true;state='WARTET AUF LIVE';$('monitorStatus').textContent='Film auf der Originalseite starten. Dann zur Regie zurück und „LIVE-Vorschau verbinden“ klicken. Nur den Film-Tab auswählen (ggf. Tab-Audio teilen). Kinoleinwand auf dem Fernseher lassen.';log('Film-Tab geöffnet. Leinwand wartet schwarz auf die Freigabe.');try{source.focus()}catch{}}catch(e){try{sourceWindow?.close()}catch{}sourceWindow=null;state='FILM-TAB ÖFFNEN';log('Film-Tab konnte nicht geöffnet werden. '+e.message)}render()
  }
- function openExternal(){if(!screenDoc()){state='WARTET AUF LEINWAND';log('Bitte zuerst Leinwandfenster öffnen.');render();return}try{out.opener=null;out.location.replace(active.url);externalNavigated=true;restoreFailed=false;state='STREAMING';try{out.focus()}catch{}$('monitorStatus').textContent='Film auf der Originalseite starten (ggf. Datenschutz-/Play-Auswahl). Für LIVE das Filmfenster, nicht die Regie, freigeben. Endtimer erst beim tatsächlichen Filmstart aktivieren.';log('Original-Filmseite auf Leinwand geöffnet. Projektor aus beendet die externe Wiedergabe.')}catch{state='PAUSE';log('Filmseite konnte nicht geöffnet werden. Start erneut versuchen.')}render()}
+ $('monitor').onclick=async()=>{
+  if(active?.kind!=='external'||!sourceOpened||!screenDoc()||stream||capturePending)return;
+  const ticket=serial;capturePending=true;render();let cap=null;
+  try{
+   if(!navigator.mediaDevices?.getDisplayMedia)throw Error('Dieser Browser bietet keine Tab-Freigabe. Bitte Chrome am Mac verwenden.');
+   // Standard permission chooser, no capture without explicit user consent.
+   cap=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser'},audio:{suppressLocalAudioPlayback:true},selfBrowserSurface:'exclude',monitorTypeSurfaces:'exclude',surfaceSwitching:'exclude'});
+   if(ticket!==serial||active?.kind!=='external'||!screenDoc()){cap.getTracks().forEach(t=>t.stop());return}
+   const track=cap.getVideoTracks()[0];if(!track)throw Error('Keine Videoquelle ausgewählt.');
+   const settings=track.getSettings?.()||{};if(settings.displaySurface&&settings.displaySurface!=='browser')throw Error('Bitte ausschließlich den Film-Tab auswählen, nicht Fenster oder gesamten Bildschirm.');
+   stream=cap;v.srcObject=cap;v.muted=true;endBlack=false;state='STREAMING';
+   track.addEventListener('ended',()=>{if(stream!==cap)return;log('Tab-Freigabe beendet – Leinwand wird schwarz.');stop()});
+   render();await v.play();if(ticket!==serial||stream!==cap)return;
+   $('monitorStatus').textContent='LIVE und Leinwand verbunden. '+(cap.getAudioTracks?.().length?'Ton bei Bedarf freigeben. ':'Kein Tab-Audio freigegeben; Ton läuft nur auf der Filmseite. ')+'Endtimer beim tatsächlichen Filmstart aktivieren.';render()
+  }catch(e){if(cap&&stream!==cap)cap.getTracks().forEach(t=>t.stop());if(ticket===serial){stopCapture();state='WARTET AUF LIVE';endBlack=true;$('monitorStatus').textContent='Freigabe nicht verfügbar: '+e.message+' · Bitte den Film-Tab erneut auswählen.';render()}}
+  finally{if(ticket===serial){capturePending=false;render()}}
+ };
+ function destroyYT(){for(const p of [ytMain,ytPreview])try{p?.destroy()}catch{}ytMain=ytPreview=null;mainReady=previewReady=mainPlaying=previewStarted=previewEverStarted=previewFailed=false;ytBlocked=false;ytTime=ytDuration=0;ytSound=null;ytLastTime=null;ytLastSample=ytLastCorrection=ytSeekCount=0;$('ytPreview').replaceChildren()}
+ function clearMedia(){++serial;deadline=0;stopCapture();if(sourceOpened||sourceWindow)closeSource();destroyYT();v.pause();v.removeAttribute('src');v.load();const d=screenDoc();if(d){d.getElementById('webStage').replaceChildren();const w=d.getElementById('movie');w.pause();w.srcObject=null;w.removeAttribute('src');w.load()}active=null}
+ function stop(){
+  // First render a local, opaque black overlay; never depend on an external tab.
+  projector=false;endBlack=true;const d=screenDoc();if(d){const shade=d.getElementById('blackout');shade.hidden=false;shade.style.zIndex='7'}
+  clearMedia();index=-1;state='BEREIT';table();render();if(d)log('Leinwand schwarz.');else log('Leinwand getrennt – erneut öffnen.');
+ }
  function startItem(i){
-  if(returning||restoreFailed)return;if(active?.kind==='external'&&externalNavigated){finishExternal(i);return}
+  if(returning||restoreFailed)return;
   clearMedia();if(!list()[i]){stop();log('Vorstellung beendet');return}
   const newShow=state==='BEREIT';active=list()[i];index=i;state='LÄUFT';if(newShow)projector=true;endBlack=false;const ticket=serial;
   if(active.kind==='video'){v.src=active.url;v.play().catch(()=>{if(ticket===serial){state='PAUSE';log('Wiedergabe blockiert – Start drücken.');render()}})}
   else if(active.kind==='youtube'){if(!screenDoc()){state='WARTET AUF LEINWAND';log('Leinwand zuerst öffnen.')}else startYT()}
-  else {$('manualMinutes').value=active.duration?Math.floor(active.duration/60):'';$('manualSeconds').value=active.duration?Math.floor(active.duration%60):'';if(projector)openExternal();else{state='WARTET AUF PROJEKTOR';log('Projektor einschalten, um die externe Filmseite zu starten.')}}
+  else {$('manualMinutes').value=active.duration?Math.floor(active.duration/60):'';$('manualSeconds').value=active.duration?Math.floor(active.duration%60):'';if(!screenDoc()){state='WARTET AUF LEINWAND';$('monitorStatus').textContent='Zuerst Kinoleinwand öffnen.';}else openExternal()}
   log('Start: '+active.name);table();render()
  }
  v.onended=()=>{if(active?.kind==='video')startItem(index+1)};
@@ -177,28 +196,26 @@ if(audience){
   }catch{}
  }
  $('screen').onclick=openScreen;
- $('start').onclick=()=>{if(returning||restoreFailed)return;if(state==='BEREIT'){startItem(0);if(active&&!screenDoc()&&!externalNavigated)openScreen();return}if(active?.kind==='youtube'){if(state==='WARTET AUF LEINWAND'){openScreen();return}if(mainReady)requestYTPlay();else if(state==='YT NICHT VERFÜGBAR')startItem(index);return}if(active?.kind==='video'){state='LÄUFT';v.play().catch(()=>{state='PAUSE';render()});render()}else if(active?.kind==='external'&&!externalNavigated){projector=true;endBlack=false;if(screenDoc())openExternal();else openScreen()}else {try{out?.focus()}catch{}log('Film im offiziellen Player starten. Timer beim tatsächlichen Start aktivieren.')}};
+ $('start').onclick=()=>{if(returning||restoreFailed)return;if(state==='BEREIT'){startItem(0);if(active&&!screenDoc())openScreen();return}if(active?.kind==='youtube'){if(state==='WARTET AUF LEINWAND'){openScreen();return}if(mainReady)requestYTPlay();else if(state==='YT NICHT VERFÜGBAR')startItem(index);return}if(active?.kind==='video'){state='LÄUFT';v.play().catch(()=>{state='PAUSE';render()});render()}else if(active?.kind==='external'){if(!screenDoc())openScreen();else if(!sourceOpened)openExternal();else if(!stream){try{if(sourceWindow&&!sourceWindow.closed)sourceWindow.focus()}catch{}log('Film-Tab starten, dann LIVE-Vorschau verbinden.')}else log('Film läuft auf der Originalseite. Endtimer beim tatsächlichen Start aktivieren.')}};
  $('pause').onclick=()=>{if(active?.kind==='youtube'){ytMain?.pauseVideo();pausePreview();mainPlaying=false;state='PAUSE'}else if(active?.kind==='video'){v.pause();state='PAUSE'}render()};
  $('stop').onclick=stop;$('next').onclick=()=>{if(index>=0)startItem(index+1)};
  $('room').onchange=()=>{if(returning){$('room').value=room+1;return}stop();room=Number($('room').value)-1;table();render()};
- function curtainToggle(){if(externalNavigated)return;curtain=!curtain;endBlack=false;render()}
+ function curtainToggle(){curtain=!curtain;if(active)endBlack=false;render()}
  $('picture').onclick=curtainToggle;$('curtain').onclick=curtainToggle;
  function toggleProjector(){
   if(returning)return;
-  if(externalNavigated){stop();return}
   if(restoreFailed){log('Bitte erst das alte Filmfenster schließen und die Leinwand erneut öffnen.');return}
   projector=!projector;endBlack=false;
-  if(projector&&state==='WARTET AUF PROJEKTOR'&&active?.kind==='external')openExternal();
   render();log(projector?'Projektor an.':'Projektor aus.');
  }
  $('projector').onclick=toggleProjector;
  $('sound').onclick=()=>{sound=!sound;if(active?.kind==='youtube'&&mainReady){sound?ytMain.unMute():ytMain.mute();ytSound=sound}render()};
- $('webTimer').onclick=()=>{if(!active||active.kind!=='external'||state!=='STREAMING')return;const m=Number($('manualMinutes').value),sec=Number($('manualSeconds').value);if(!Number.isInteger(m)||!Number.isInteger(sec)||m<0||sec<0||sec>59||m*60+sec<=0){log('Bitte gültige Filmspielzeit in Minuten und Sekunden eingeben.');return}active.duration=m*60+sec;deadline=Date.now()+active.duration*1000;table();render();log('Endtimer gestartet: '+fmt(active.duration))};
- $('webEnd').onclick=stop;$('focusWeb').onclick=()=>{if(out&&!out.closed)out.focus();else log('Filmfenster ist nicht mehr mit der Regie verbunden.')};
+ $('webTimer').onclick=()=>{if(!active||active.kind!=='external'||state!=='STREAMING'||!stream)return;const m=Number($('manualMinutes').value),sec=Number($('manualSeconds').value);if(!Number.isInteger(m)||!Number.isInteger(sec)||m<0||sec<0||sec>59||m*60+sec<=0){log('Bitte gültige Filmspielzeit in Minuten und Sekunden eingeben.');return}active.duration=m*60+sec;deadline=Date.now()+active.duration*1000;table();render();log('Endtimer gestartet: '+fmt(active.duration))};
+ $('webEnd').onclick=stop;$('focusWeb').onclick=()=>{if(active?.kind!=='external')return;if(!screenDoc()){openScreen();return}if(!sourceOpened){openExternal();return}try{if(sourceWindow&&!sourceWindow.closed){sourceWindow.focus();return}}catch{}log('Der Anbieter hat die Verbindung zum Film-Tab getrennt. Bitte den bereits geöffneten offiziellen Film-Tab im Browser auswählen.')};
  $('plan').onclick=()=>{const t=Date.parse($('schedule').value);if(!Number.isFinite(t)||t<Date.now()){log('Bitte zukünftige Startzeit wählen');return}plan={time:t,room};render()};
- setInterval(()=>{const now=Date.now();if(active&&!returning&&!externalNavigated&&state!=='WARTET AUF LEINWAND'&&state!=='WARTET AUF PROJEKTOR'&&active.kind==='youtube'&&(!out||out.closed)){stop();log('Leinwand geschlossen.')} $('clock').textContent=new Date().toLocaleTimeString('de-DE');if(deadline&&now>=deadline){log('Endtimer abgelaufen.');stop()}if(plan&&now>=plan.time&&state==='BEREIT'&&!returning&&!restoreFailed){room=plan.room;$('room').value=room+1;plan=null;startItem(0)}render()},500);
- window.addEventListener('pagehide',()=>{stopCapture();try{out?.close()}catch{}});
- table();render();log('TMS 2.5 bereit');
+ setInterval(()=>{const now=Date.now();if(active&&!returning&&state!=='WARTET AUF LEINWAND'&&['youtube','external'].includes(active.kind)&&(!out||out.closed)){stop();log('Leinwand geschlossen.')} $('clock').textContent=new Date().toLocaleTimeString('de-DE');if(deadline&&now>=deadline){log('Endtimer abgelaufen.');stop()}if(plan&&now>=plan.time&&state==='BEREIT'&&!returning&&!restoreFailed){room=plan.room;$('room').value=room+1;plan=null;startItem(0)}render()},500);
+ window.addEventListener('pagehide',()=>{stopCapture();closeSource();try{out?.close()}catch{}});
+ table();render();log('TMS 2.6 bereit');
 }
 
 </script></html>
